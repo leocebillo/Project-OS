@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "AXIOM OS",
+  "short_name": "AXIOM",
+  "description": "A personal browser-based operating environment.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "icons": [
+    {
+      "src": "./axiom-v08.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
