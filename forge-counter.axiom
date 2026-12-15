@@ -1,0 +1,12 @@
+{
+  "format": "axiom-app-v2",
+  "id": "forge-counter",
+  "name": "Forge Counter",
+  "version": "1.0",
+  "description": "Interactive counter with optional saved state and notifications.",
+  "permissions": [
+    "storage",
+    "notifications"
+  ],
+  "html": "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>body{font:16px system-ui;background:#101e31;color:#e5f4ee;padding:24px}button{padding:12px;border:0;border-radius:12px;background:#c5f3b0;color:#132619;font-weight:700;margin:4px}output{display:block;font-size:64px;margin:12px 0}small{color:#aab9c9}</style></head><body><h2>Forge Counter</h2><output id=\"count\">0</output><button id=\"minus\">−</button><button id=\"plus\">+</button><button id=\"save\">Save</button><button id=\"notify\">Notify</button><p><small id=\"status\">Permissions are optional.</small></p><script>let n=0;const $=id=>document.getElementById(id);const draw=()=>{$(\"count\").textContent=n};$(\"plus\").onclick=()=>{n++;draw()};$(\"minus\").onclick=()=>{n--;draw()};$(\"save\").onclick=async()=>{try{await AXIOM.storage.set(\"count\",n);$(\"status\").textContent=\"Saved\"}catch(e){$(\"status\").textContent=e.message}};$(\"notify\").onclick=async()=>{try{await AXIOM.notify(\"Counter\",\"Current count: \"+n)}catch(e){$(\"status\").textContent=e.message}};AXIOM.storage.get(\"count\").then(v=>{if(Number.isFinite(v)){n=v;draw()}}).catch(()=>{});</script></body></html>"
+}
